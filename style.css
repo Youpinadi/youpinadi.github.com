@@ -136,3 +136,51 @@ dd.clear {
         transition: none;
     }
 }
+
+/* Projects: a little pile of photos, tilted like prints on a table.
+   Hover straightens one, lifts it and brings it closer. */
+.photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px 22px;
+    margin: 18px 0 16px;
+    max-width: 600px;
+}
+.photo {
+    --tilt: -2.5deg;
+    display: block;
+    padding: 8px;
+    background: #fff;
+    border: 0 !important;            /* no dotted link underline on a photo */
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.25);
+    transform: rotate(var(--tilt));
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 380ms ease-out;
+    position: relative;
+    z-index: 1;
+}
+.photo:nth-child(3n + 2) { --tilt: 2deg; }
+.photo:nth-child(3n) { --tilt: -1deg; }
+.photo:nth-child(4n) { --tilt: 3deg; }
+.photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: top;
+}
+.photo:hover,
+.photo:focus-visible {
+    z-index: 2;
+    transform: rotate(0deg) scale(1.45);
+    box-shadow: 6px 14px 34px rgba(0, 0, 0, 0.35);
+}
+.more {
+    display: inline-block;
+    margin-bottom: 6px;
+}
+@media (max-width: 600px) {
+    .photos { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .photo { transition: none; }
+}
