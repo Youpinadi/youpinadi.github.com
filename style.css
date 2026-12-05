@@ -90,38 +90,47 @@ dd.clear {
     -moz-transform: rotate(-4deg);
     -webkit-box-shadow: 5px 5px 8px rgba(0, 0, 0, 0.5);
 }
+/* Screenshot previews: a small tilted thumbnail that zooms in on hover.
+   Only transform and box-shadow are animated (smooth, no layout work).
+   The image is laid out at full size and scaled down to a thumbnail. */
 .popup {
-    z-index: 1;
-    margin-top: 2px;
-    margin-left: 10px;
+    --thumb: 0.035;          /* thumbnail ≈ 21px wide */
+    --tilt: 0deg;
     position: absolute;
-    width: 20px;
-    -moz-transition: all 0.3s linear;
-    -webkit-transition: all 0.3s linear;
-    background-color: #fff;
-    -webkit-box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.5);
-    -moz-box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.5);
-    padding: 1px;
-    border: 1px solid #eee;
-}
-.popup:hover {
-    z-index: 2;
+    z-index: 1;
     width: 600px;
-    margin-left: -300px;
-    margin-top: -100px;
-    opacity: 1;
+    max-width: calc(100vw - 40px);
+    height: auto;
+    margin: 4px 0 0 10px;
     padding: 12px;
-    -webkit-box-shadow: 5px 5px 8px rgba(0, 0, 0, 0.5);
-    -mowz-box-shadow: 5px 5px 8px rgba(0, 0, 0, 0.5);
-    -webkit-transform: rotate(0deg);
-    -moz-transform: rotate(0deg);
+    background-color: #fff;
+    border: 1px solid #eee;
+    transform-origin: 0 0;
+    transform: translate(0, 0) rotate(var(--tilt)) scale(var(--thumb));
+    /* Scaled down with the image, this reads as a small drop shadow on the thumbnail. */
+    box-shadow: 40px 50px 70px rgba(0, 0, 0, 0.45);
+    cursor: zoom-in;
+    transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 280ms ease-out;
+}
+
+/* Zoom when the thumbnail or its link is hovered, or the link has keyboard focus. */
+.popup:hover,
+a:hover > .popup,
+a:focus-visible > .popup {
+    z-index: 2;
+    transform: translate(-50%, -40%) rotate(0deg) scale(1);
+    box-shadow: 4px 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .rotation1 {
-    -webkit-transform: rotate(-3deg);
-    -moz-transform: rotate(-3deg);
+    --tilt: -3deg;
 }
 .rotation2 {
-    -webkit-transform: rotate(4deg);
-    -moz-transform: rotate(4deg);
+    --tilt: 4deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .popup {
+        transition: none;
+    }
 }
