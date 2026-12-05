@@ -113,10 +113,8 @@ dd.clear {
     transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 280ms ease-out;
 }
 
-/* Zoom when the thumbnail or its link is hovered, or the link has keyboard focus. */
-.popup:hover,
-a:hover > .popup,
-a:focus-visible > .popup {
+/* Zoom only when the thumbnail itself is hovered. */
+.popup:hover {
     z-index: 2;
     transform: translate(-50%, -40%) rotate(0deg) scale(1);
     box-shadow: 4px 8px 24px rgba(0, 0, 0, 0.35);
