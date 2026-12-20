@@ -161,30 +161,18 @@ dd.clear {
 .photo:nth-child(3n + 2) { --tilt: 2deg; }
 .photo:nth-child(3n) { --tilt: -1deg; }
 .photo:nth-child(4n) { --tilt: 3deg; }
-.photo img {
+.photo img,
+.photo video {
     display: block;
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
     object-position: top;
 }
-.photo video {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    width: calc(100% - 16px);
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    object-position: top;
-    opacity: 0;
-    transition: opacity 200ms ease-out;
-    pointer-events: none;
-}
-.photo.playing video { opacity: 1; }
 .photo:hover,
 .photo:focus-visible {
     z-index: 2;
-    transform: rotate(0deg) scale(1.45);
+    transform: rotate(0deg) scale(1.9);
     box-shadow: 6px 14px 34px rgba(0, 0, 0, 0.35);
 }
 .more {
